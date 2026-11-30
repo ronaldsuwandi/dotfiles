@@ -19,7 +19,7 @@
                                     "key_code": "p",
                                     "modifiers": {
                                         "mandatory": ["left_command"],
-                                        "optional": []
+                                        "optional": ["left_shift", "right_shift"]
                                     }
                                 },
                                 "type": "basic"
@@ -37,7 +37,7 @@
                                     "key_code": "p",
                                     "modifiers": {
                                         "mandatory": ["right_command"],
-                                        "optional": []
+                                        "optional": ["left_shift", "right_shift"]
                                     }
                                 },
                                 "type": "basic"

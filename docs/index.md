@@ -101,6 +101,17 @@ Pane borders show the running command and path so you always know what's in each
 
 ---
 
+## Karabiner-Elements
+
+Small set of low-level remaps — anything skhd can't do or shouldn't own.
+
+- **Cmd ⇄ Option swap on external keyboards:** per-device, so PC-layout keyboard can match with Mac layout
+- **Caps Lock: hold 250ms to toggle:** to avoid accidental caps lock
+- **Sleep escape fix:** Karabiner has issue with it's not going to sleep when pressing escape on login screen
+- **Annoyance fixes (backup):** `Cmd+P` in Finder and `Cmd+I` in Safari are also swallowed here, so they stay blocked if skhd isn't running.
+
+---
+
 ## macOS settings — `mise bootstrap`
 
 System settings live in `mise/config.toml` under `[bootstrap.macos]` and are applied by `mise bootstrap`. Each entry patches one key path, so sibling settings are left alone.
