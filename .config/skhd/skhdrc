@@ -58,18 +58,18 @@ ctrl + shift - c : open -na "Google Chrome" --args --new-window
 
 # Disable mail shortcut in Safari
 cmd - i [
-	"safari"       : passthrough
+	"safari"       : false
 ]
 cmd + shift - i [
-	"safari"       : passthrough
+	"safari"       : false
 ]
 
 # Disable print shortcut in Finder
 cmd + shift - p [
-	"finder"       : passthrough
+	"finder"       : false
 ]
 cmd - p [
-	"finder"       : passthrough
+	"finder"       : false
 ]
 
 # Disable skhd on total war
