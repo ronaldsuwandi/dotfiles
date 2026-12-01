@@ -500,6 +500,14 @@
                         "product_id": 45933,
                         "vendor_id": 1133
                     }
+                },
+                {
+                    "identifiers": {
+                        "is_consumer": true,
+                        "product_id": 1329,
+                        "vendor_id": 5426
+                    },
+                    "ignore": true
                 }
             ],
             "fn_function_keys": [
