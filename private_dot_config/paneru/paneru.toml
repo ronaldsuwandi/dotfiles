@@ -1,6 +1,6 @@
 [options]
-focus_follows_mouse = false
-mouse_follows_focus = false
+focus_follows_mouse = true
+mouse_follows_focus = true
 window_resize_cycle = false
 preset_column_widths = [0.3333, 0.5, 0.6667, 1.00]
 sliver_width = 5
