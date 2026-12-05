@@ -34,7 +34,8 @@
       "Bash(git rev-parse:*)",
       "Bash(paneru:*)",
       "Bash(yabai:*)",
-      "Bash(sketchybar:*)"
+      "Bash(sketchybar:*)",
+      "Bash(xcrun simctl list *)"
     ],
     "ask": [
       "Bash(env)",
