@@ -3,7 +3,7 @@
   what, why). A direct request for a specific change counts as approval.
   Once approved, edit within that scope without asking again; anything
   outside it needs a new OK. A project CLAUDE.md may grant narrower
-  exceptions (e.g. tasks/).
+  exceptions (e.g. notes/).
 - After editing, summarize per file: what changed and why, tradeoffs or
   risks, and what you skipped. Show the diff if it's small (under ~40
   lines); if larger, remind me to review it myself (e.g. `git diff`).

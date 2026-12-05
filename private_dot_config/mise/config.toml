@@ -16,6 +16,7 @@ uv = "latest"
 rust-analyzer = "latest"
 
 # apps
+"npm:@fission-ai/openspec" = "latest"
 "pypi:osxphotos" = "latest"
 "github:yt-dlp/yt-dlp" = "latest"
 
