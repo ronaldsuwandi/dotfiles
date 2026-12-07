@@ -621,6 +621,8 @@ xcuserdata/
 ### Xcode Patch ###
 *.xcodeproj/*
 !*.xcodeproj/project.pbxproj
+# Newer Xcode saves the project as JSON in project.xcproj; the template only knows project.pbxproj.
+!*.xcodeproj/project.xcproj
 !*.xcodeproj/xcshareddata/
 !*.xcodeproj/project.xcworkspace/
 !*.xcworkspace/contents.xcworkspacedata
