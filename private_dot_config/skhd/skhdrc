@@ -1,32 +1,6 @@
 # window management bindings (paneru)
 .load "./skhdrc_paneru"
 
-# switch space
-ctrl - 1 : ~/.config/sketchybar/plugins/focus_space.sh 1
-ctrl - 2 : ~/.config/sketchybar/plugins/focus_space.sh 2
-ctrl - 3 : ~/.config/sketchybar/plugins/focus_space.sh 3
-ctrl - 4 : ~/.config/sketchybar/plugins/focus_space.sh 4
-ctrl - 5 : ~/.config/sketchybar/plugins/focus_space.sh 5
-ctrl - 6 : ~/.config/sketchybar/plugins/focus_space.sh 6
-ctrl - 7 : ~/.config/sketchybar/plugins/focus_space.sh 7
-ctrl - 8 : ~/.config/sketchybar/plugins/focus_space.sh 8
-ctrl - 9 : ~/.config/sketchybar/plugins/focus_space.sh 9
-ctrl - 0 : ~/.config/sketchybar/plugins/focus_space.sh 10
-ctrl - left : /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli left
-ctrl - right : /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli right
-
-# move windows to space
-ctrl + shift - 1 : yabai -m window --space 1 && yabai -m space --focus 1
-ctrl + shift - 2 : yabai -m window --space 2 && yabai -m space --focus 2
-ctrl + shift - 3 : yabai -m window --space 3 && yabai -m space --focus 3
-ctrl + shift - 4 : yabai -m window --space 4 && yabai -m space --focus 4
-ctrl + shift - 5 : yabai -m window --space 5 && yabai -m space --focus 5
-ctrl + shift - 6 : yabai -m window --space 6 && yabai -m space --focus 6
-ctrl + shift - 7 : yabai -m window --space 7 && yabai -m space --focus 7
-ctrl + shift - 8 : yabai -m window --space 8 && yabai -m space --focus 8
-ctrl + shift - 9 : yabai -m window --space 9 && yabai -m space --focus 9
-ctrl + shift - 0 : yabai -m window --space 10 && yabai -m space --focus 10
-
 # menubar (trigger native ctrl+f2 "move focus to menu bar")
 cmd + alt - m : skhd -k "fn + ctrl - f2"
 
