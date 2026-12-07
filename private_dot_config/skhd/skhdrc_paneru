@@ -18,7 +18,6 @@ cmd + alt - 8 : paneru send-cmd window focus 8 && sketchybar --trigger paneru_ma
 cmd + alt - 9 : paneru send-cmd window focus 9 && sketchybar --trigger paneru_manage_change
 cmd + alt - 0 : paneru send-cmd window focus last && sketchybar --trigger paneru_manage_change
 
-
 # move window
 cmd + alt + shift - left : paneru send-cmd window swap west && sketchybar --trigger paneru_manage_change
 cmd + alt + shift - up : paneru send-cmd window swap north && sketchybar --trigger paneru_manage_change
@@ -26,6 +25,32 @@ cmd + alt + shift - down : paneru send-cmd window swap south && sketchybar --tri
 cmd + alt + shift - right : paneru send-cmd window swap east && sketchybar --trigger paneru_manage_change
 cmd + ctrl + shift - left : paneru send-cmd window swap first && sketchybar --trigger paneru_manage_change
 cmd + ctrl + shift - right : paneru send-cmd window swap last && sketchybar --trigger paneru_manage_change
+
+# switch space
+ctrl - 1 : paneru send-cmd desktop focus 1
+ctrl - 2 : paneru send-cmd desktop focus 2
+ctrl - 3 : paneru send-cmd desktop focus 3
+ctrl - 4 : paneru send-cmd desktop focus 4
+ctrl - 5 : paneru send-cmd desktop focus 5
+ctrl - 6 : paneru send-cmd desktop focus 6
+ctrl - 7 : paneru send-cmd desktop focus 7
+ctrl - 8 : paneru send-cmd desktop focus 8
+ctrl - 9 : paneru send-cmd desktop focus 9
+ctrl - 0 : paneru send-cmd desktop focus 10
+ctrl - left : paneru send-cmd desktop focus west
+ctrl - right : paneru send-cmd desktop focus east
+
+# move windows to space
+ctrl + shift - 1 : paneru send-cmd desktop send 1
+ctrl + shift - 2 : paneru send-cmd desktop send 2
+ctrl + shift - 3 : paneru send-cmd desktop send 3
+ctrl + shift - 4 : paneru send-cmd desktop send 4
+ctrl + shift - 5 : paneru send-cmd desktop send 5
+ctrl + shift - 6 : paneru send-cmd desktop send 6
+ctrl + shift - 7 : paneru send-cmd desktop send 7
+ctrl + shift - 8 : paneru send-cmd desktop send 8
+ctrl + shift - 9 : paneru send-cmd desktop send 9
+ctrl + shift - 0 : paneru send-cmd desktop send 10
 
 # window resize (cycles preset_column_widths; no vertical resize in paneru)
 cmd + alt + ctrl - down : paneru send-cmd window shrink

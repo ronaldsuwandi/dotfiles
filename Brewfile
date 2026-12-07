@@ -69,8 +69,8 @@ cask "font-sf-pro"
 # gram is hard fork of Zed (no AI, local only)
 # cask "gram"
 cask "iina"
-# remove swipe animation
-cask "instant-space-switcher"
+# remove swipe animation (paneru 0.6.0 already support this)
+# cask "instant-space-switcher"
 # cask "iterm2"
 cask "jetbrains-toolbox"
 cask "karabiner-elements"

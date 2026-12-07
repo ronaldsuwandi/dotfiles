@@ -37,9 +37,9 @@ Window management via [paneru](https://github.com/karinushka/paneru), a sliding 
 | `Cmd+Alt+Ctrl+=`                        | Equalize columns widths                              |
 | `Cmd+Alt+Ctrl+-`                        | Equalize columns heights                             |
 | `Cmd+Alt+U`                             | Focus a floating/managed window (toggle)             |
-| `Ctrl+1–0`                              | Switch to space 1–10 (InstantSpaceSwitcher)          |
-| `Ctrl+Left/Right`                       | Previous/next space (InstantSpaceSwitcher)           |
-| `Ctrl+Shift+1–0`                        | Move window to space 1–10 (yabai)                    |
+| `Ctrl+1–0`                              | Switch to space 1–10 (instant, no swipe animation)   |
+| `Ctrl+Left/Right`                       | Previous/next space (instant, no swipe animation)    |
+| `Ctrl+Shift+1–0`                        | Move window to space 1–10                            |
 | `Cmd+Ctrl+Alt+Shift+Left/Up/Right/Down` | Quarter corners: yabai-only, via `yabai_grid.sh`     |
 | `Cmd+Ctrl+Alt+Shift+-`                  | Center horizontally: yabai-only, via `yabai_grid.sh` |
 | `Cmd+Ctrl+Alt+Shift+\|`                 | Center vertically: yabai-only, via `yabai_grid.sh`   |
@@ -73,7 +73,7 @@ Since paneru has no per-action hooks of its own, sketchybar stays in sync via a 
 
 The input-source indicator shows `A` (ABC), `あ` (hiragana) or `カ` (katakana) in a rounded box, and clicking it toggles ABC ⇄ hiragana. The skhd input-source bindings (`Ctrl+Shift+J/K/;`) fire a custom `input_change` event for an instant update. The native `Ctrl+Shift+L` shortcut can't fire events, so the item also polls every 3s as a fallback. Mode switching uses [`macism`](https://github.com/laishulu/macism) (in the Brewfile). The Japanese IME's alphanumeric mode is removed on purpose, so English is always plain ABC and backslash never turns into ¥.
 
-Space-focus click/keybind logic (highlight the focused space, set icon colors, switch via InstantSpaceSwitcher's `ISSCli index`) is consolidated in `plugins/focus_space.sh`, called from both the sketchybar space items and skhd's `Ctrl+1–0`.
+Space-focus click/keybind logic (highlight the focused space, set icon colors, switch via `paneru send-cmd desktop focus`) is consolidated in `plugins/focus_space.sh`, called from the sketchybar space items' click handler.
 
 ---
 
@@ -155,7 +155,7 @@ System settings live in `mise/config.toml` under `[bootstrap.macos]` and are app
 
 ## yabai + skhd — deprecated
 
-> Superseded by paneru (above) for window management. yabai's own tiling and float rules are disabled (commented out in `yabairc`), but yabai is still installed and running — it moves windows between spaces (`Ctrl+Shift+1–0`) and handles floating-window detection for sketchybar, since paneru doesn't track floating/unmanaged windows at all. Space switching itself moved to InstantSpaceSwitcher. `skhd/skhdrc_yabai` still has the keybindings below live, so reverting is just a `.load` swap away.
+> Superseded by paneru (above) for window management. yabai's own tiling and float rules are disabled (commented out in `yabairc`), but yabai is still installed and running — it moves/resizes floating and unmanaged windows (the `yabai_grid.sh` corner/center bindings) and handles floating-window detection for sketchybar, since paneru doesn't track floating/unmanaged windows at all. Space switching and moving windows between spaces moved to paneru's `desktop` commands (instant, no swipe animation), replacing InstantSpaceSwitcher. `skhd/skhdrc_yabai` still has the keybindings below live, so reverting is just a `.load` swap away.
 
 BSP tiling via [yabai](https://github.com/koekeishiya/yabai), shortcuts via [skhd](https://github.com/koekeishiya/skhd). Works without disabling SIP.
 
