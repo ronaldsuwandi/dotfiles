@@ -334,7 +334,7 @@ value = 200 # hold still until let go: 0.2s
 [[bootstrap.macos.defaults_entries]]
 domain = "com.calmmouse.app"
 key = "deadZone"
-value = 10.0 # ignore small finger nudges: 10pt (float)
+value = 20.0 # ignore small finger nudges: 20pt (float)
 
 [bootstrap.hooks]
 post-defaults = [
