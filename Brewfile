@@ -1,7 +1,7 @@
 # Taps
 ## for borders
 tap "felixkratz/formulae", trusted: true
-tap "acsandmann/tap/riftborders", trusted: true
+tap "acsandmann/tap", trusted: true
 tap "danielgatis/imgcat", trusted: true
 tap "asmvik/formulae", trusted: true
 tap "streetpea/streetpea", trusted: true
