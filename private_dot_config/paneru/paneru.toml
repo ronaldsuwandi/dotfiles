@@ -17,15 +17,15 @@ workspace_menu_status = false
 workspace_popup_status = false
 
 [padding]
-top = 2
+top = 0
 bottom = 0
 left = 0
 right = 0
 
 [windows.all]
 title = ".*"
-horizontal_padding = 4
-vertical_padding = 4
+horizontal_padding = 0
+vertical_padding = 0
 
 # ---- special app ----
 [windows.xcode]
