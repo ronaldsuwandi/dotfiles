@@ -142,6 +142,7 @@ System settings live in `mise/config.toml` under `[bootstrap.macos]` and are app
 | `Cmd+Shift+C` | Copy Location (from the selected photo)                                  |
 | `Cmd+Shift+A` | Assign Location — pastes the location copied with `Cmd+Shift+C`          |
 | `Cmd+Shift+G` | Assign GPS Coordinates — from the clipboard, or typed in manually        |
+| `Cmd+Shift+E` | Copy Edits (from the selected photo)                                     |
 
 `Cmd+Shift+A` and `Cmd+Shift+G` trigger my own Apple Shortcuts (*Assign Location to Photos*, *Assign GPS Coordinates to Photos*), synced via iCloud with **Use as Quick Action → Services Menu** enabled — they need to exist on the machine for these keys to do anything.
 
