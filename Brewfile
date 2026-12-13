@@ -1,6 +1,7 @@
 # Taps
 ## for borders
 tap "felixkratz/formulae", trusted: true
+tap "acsandmann/tap/riftborders", trusted: true
 tap "danielgatis/imgcat", trusted: true
 tap "asmvik/formulae", trusted: true
 tap "streetpea/streetpea", trusted: true
@@ -12,7 +13,11 @@ tap "malik1942/calmmouse", trusted: true
 # Brew apps
 # cliclick to simulate keyboard/mouse from terminal/cli - not needed
 # brew "cliclick" 
-brew "felixkratz/formulae/borders"
+
+# borders has some issues and not much development
+# brew "felixkratz/formulae/borders" 
+# riftborders rust-based, much more memory/cpu efficient replacement of borders
+brew "acsandmann/tap/riftborders"
 brew "felixkratz/formulae/sketchybar"
 brew "chezmoi"
 # colima is the underlying vm for docker (alternative to rancher or docker desktop)
