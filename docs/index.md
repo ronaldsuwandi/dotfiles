@@ -122,7 +122,7 @@ System settings live in `mise/config.toml` under `[bootstrap.macos]` and are app
 - **Trackpad:** tap to click, three-finger drag, three-finger swipes off, Notification Center edge swipe off
 - **Spotlight:** result sources limited to a fixed app list (App Store, Books, Calendar, Contacts, Google Drive, Mail, Messages, Excel, MoneyWiz, Photos, Podcasts, Safari, Telegram, Tips, WhatsApp, iPhone apps); per-account Google Drive sources are left out since they embed account IDs; clipboard history on, kept for 30 minutes
 - **Hot corners:** top-right Mission Control · bottom-right Desktop
-- **Misc:** full keyboard navigation; click-wallpaper-to-show-desktop off; 1Password and Activity Monitor pinned to all spaces (Nimble Commander was dropped — pinned everywhere, it fought window focus instead of following it)
+- **Misc:** full keyboard navigation; click-wallpaper-to-show-desktop off; 1Password and Activity Monitor pinned to all spaces
 
 ### Global shortcuts
 
@@ -179,7 +179,7 @@ I used to run Aerospace but switched back — I didn't like losing native macOS 
 | `Ctrl+1–0`             | Switch to space 1–10      |
 | `Ctrl+Shift+1–0`       | Move window to space 1–10 |
 
-**App launchers:** `Ctrl+Shift+F` Finder · `Ctrl+Shift+S` Safari · `Ctrl+Shift+T` Kitty · `Ctrl+Shift+C` Chrome · `Ctrl+Shift+N` Nimble Commander
+**App launchers:** `Ctrl+Shift+F` Finder · `Ctrl+Shift+S` Safari · `Ctrl+Shift+T` Kitty · `Ctrl+Shift+C` Chrome · `Ctrl+Shift+N` Nimble Commander-Fork
 
 A few annoyance fixes too — `Cmd+P` and `Cmd+I` are suppressed in Finder and Safari respectively so I don't accidentally open a print dialog or Mail. Total War is blacklisted so skhd stays out of the way while gaming.
 
