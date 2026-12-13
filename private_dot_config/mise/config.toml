@@ -52,7 +52,7 @@ value = true # auto hide menubar
 [[bootstrap.macos.defaults_entries]]
 domain = "NSGlobalDomain"
 key = "AppleKeyboardUIMode"
-value = 2 # keyboard navigation
+value = 3 # keyboard navigation: all controls
 
 [[bootstrap.macos.defaults_entries]]
 domain = "com.apple.TextInputMenu"
@@ -299,6 +299,12 @@ domain = "com.apple.Photos"
 key = "NSUserKeyEquivalents"
 path = ["\u001bImage\u001bAdjust Date and Time..."]
 value = "@t" # cmd+t
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Photos"
+key = "NSUserKeyEquivalents"
+path = ["\u001bImage\u001bCopy Edits"]
+value = "@$e" # cmd+shift+e
 
 [[bootstrap.macos.defaults_entries]]
 domain = "com.apple.Photos"
