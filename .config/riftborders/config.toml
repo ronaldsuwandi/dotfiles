@@ -1,0 +1,7 @@
+color = "glow(#00ff0e)"
+# inactive_color = "#e5e5e5"
+width = 4
+corner_radius = "auto"
+placement = "inside"
+order = "above"
+suppress_maximized = false
