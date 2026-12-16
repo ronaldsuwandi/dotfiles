@@ -49,6 +49,14 @@
 
 [gpg]
 	format = ssh
+{{- if .signingKey }}
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgsign = true
+{{- end }}
 
 {{- if eq .chezmoi.os "windows" }}
 [http]
