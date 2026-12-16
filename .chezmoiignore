@@ -5,6 +5,9 @@ Library/Application Support/Sublime Text/Packages/User/*.cache
 README.md
 render_macos_output.sh
 docs
+{{- if not (index . "personalEmail") }}
+.gitconfig-personal
+{{- end }}
 
 {{- if eq .chezmoi.os "darwin" }}
 .glzr
