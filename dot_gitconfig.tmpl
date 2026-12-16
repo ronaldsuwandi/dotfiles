@@ -54,3 +54,10 @@
 [http]
 	sslbackend = schannel
 {{- end }}
+
+{{- /* index: tolerates machines whose chezmoi.toml predates personalEmail */}}
+{{- if index . "personalEmail" }}
+
+[includeIf "hasconfig:remote.*.url:git@github.com-personal:*/**"]
+	path = ~/.gitconfig-personal
+{{- end }}
