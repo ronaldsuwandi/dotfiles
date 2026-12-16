@@ -1,3 +1,12 @@
 [user]
 	email = {{ .personalEmail | quote }}
 	signingkey = {{ .personalSigningKey | quote }}
+{{- /* own block: main file may have no signingKey */}}
+{{- if index . "personalSigningKey" }}
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgsign = true
+{{- end }}
