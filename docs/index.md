@@ -179,7 +179,7 @@ I used to run Aerospace but switched back — I didn't like losing native macOS 
 | `Ctrl+1–0`             | Switch to space 1–10      |
 | `Ctrl+Shift+1–0`       | Move window to space 1–10 |
 
-**App launchers:** `Ctrl+Shift+F` Finder · `Ctrl+Shift+S` Safari · `Ctrl+Shift+T` Kitty · `Ctrl+Shift+C` Chrome · `Ctrl+Shift+N` Nimble Commander-Fork
+**App launchers:** `Ctrl+Shift+F` Finder · `Ctrl+Shift+S` Safari · `Ctrl+Shift+T` Kitty · `Ctrl+Shift+C` Chrome · `Ctrl+Shift+N` NC Fork
 
 A few annoyance fixes too — `Cmd+P` and `Cmd+I` are suppressed in Finder and Safari respectively so I don't accidentally open a print dialog or Mail. Total War is blacklisted so skhd stays out of the way while gaming.
 
