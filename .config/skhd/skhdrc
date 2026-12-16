@@ -25,7 +25,7 @@ ctrl + shift - t : /Applications/kitty.app/Contents/MacOS/kitty --single-instanc
 # ctrl + shift - t : open -a "Ghostty"
 
 # Nimble Commander
-ctrl + shift - n : open -a "Nimble Commander-Fork.app"
+ctrl + shift - n : open -a "NC Fork.app"
 
 # Google Chrome
 ctrl + shift - c : open -na "Google Chrome" --args --new-window
