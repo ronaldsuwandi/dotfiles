@@ -1,7 +1,7 @@
 [user]
 	name = Ronald Suwandi
 	email = "user@example.com"
- 	signingkey = "example-signing-key"
+	signingkey = "example-signing-key"
 
 [core]
 	excludesfile = ~/.gitignore_global
@@ -9,13 +9,13 @@
 	autocrlf = input
 
 [diff]
-    tool = default-difftool
+	tool = default-difftool
 
 [difftool]
-  prompt = false
+	prompt = false
 
 [difftool "default-difftool"]
-    cmd = subl -w -d $LOCAL $REMOTE 
+	cmd = subl -w -d $LOCAL $REMOTE 
 
 [color]
 	ui = true
