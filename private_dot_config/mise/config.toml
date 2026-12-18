@@ -149,6 +149,60 @@ domain = "com.apple.finder"
 key = "FXDefaultSearchScope"
 value = "SCcf" # search the current folder by default
 
+# safari: sandboxed prefs, so the terminal may need Full Disk Access.
+# on a new mac, open safari once and quit it before applying
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "ShowFullURLInSmartSearchField"
+value = true # show full website address
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "AutoOpenSafeDownloads"
+value = false # don't auto-open "safe" downloads
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "ShowFavoritesBar-v2"
+value = true # show favorites bar
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "PrivateBrowsingRequiresAuthentication"
+value = true # lock private browsing
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "TabBarStyle"
+value = 2 # tab layout: 2 = vertical (safari 27.3+), 0 = separate
+
+# web developer features
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "IncludeDevelopMenu"
+value = true
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "WebKitDeveloperExtrasEnabledPreferenceKey"
+value = true
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "WebKitPreferences.developerExtrasEnabled"
+value = true
+
+# tab key highlights links
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "WebKitTabToLinksPreferenceKey"
+value = true
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.Safari"
+key = "WebKitPreferences.tabFocusesLinks"
+value = true
+
 # spotlight: every entry here is hidden from results (key name is misleading)
 # spotlight: apps allowed to show results (replaces the whole list).
 # account-specific google drive sources (FileProvider.com.google.drivefs.fpext/gdrive-<id>) left out on purpose: public repo
