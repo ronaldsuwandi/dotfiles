@@ -38,6 +38,10 @@ sketchybar --add event paneru_manage_change
 
 source "items.sh"
 
+# one listener only: config reloads re-run this file
+pkill -f "$PLUGIN_DIR/paneru_listener.sh"
+"$PLUGIN_DIR/paneru_listener.sh" >/dev/null 2>&1 &
+
 
 #################### Finalizing Setup ####################
 
