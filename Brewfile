@@ -108,7 +108,9 @@ cask "streetpea/streetpea/chiaki-ng"
 cask "sublime-text"
 cask "tailscale-app"
 # thaw is bartender/ice alternative (fork of ice)
-cask "thaw"
+# cask "thaw"
+# punkto is the lightversion of thaw (what's really needed)
+cask "punkto"
 # transmission for torrent client (not allowed in Thoughtworks)
 # cask "transmission"
 cask "visual-studio-code"
