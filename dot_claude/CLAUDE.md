@@ -4,9 +4,20 @@
   Once approved, edit within that scope without asking again; anything
   outside it needs a new OK. A project CLAUDE.md may grant narrower
   exceptions (e.g. notes/).
-- After editing, summarize per file: what changed and why, tradeoffs or
-  risks, and what you skipped. Show the diff if it's small (under ~40
-  lines); if larger, remind me to review it myself (e.g. `git diff`).
+- When you stop (a check-in, a hard stop, or the end of a task), in this
+  order. Open with one line saying what you need from me (or "FYI, no
+  action needed"), then:
+  1. Where we are: task N of M, what's done since the last stop.
+  2. Per file: what changed and why, and what you skipped. Show the diff
+     if it's small (under ~40 lines); if larger, point me at
+     `git diff <paths>`.
+  3. Test/check status, with the real output lines.
+  4. The decision, if there is one: options (including back off),
+     tradeoffs, your recommendation and why. Name deferred edge cases and
+     their risk.
+  5. The question, alone in the last paragraph.
+  Skip parts that don't apply. Permission mode (manual or auto) is my call
+  per session: don't assume auto mode or suggest switching to it.
 - Research checkpoint: keep each search tied to the question I asked. When
   you notice you're now chasing a different question (a tangent, a deeper
   rabbit hole, a "while I'm here"), stop and say so: what you've found, what
