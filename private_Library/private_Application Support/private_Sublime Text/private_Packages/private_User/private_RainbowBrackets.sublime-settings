@@ -3,6 +3,11 @@
 */
 {
     "default_config": {
+        "bracket_pairs": {
+            "(": ")",
+            "[": "]",
+            "{": "}"
+        },
 		"coloring": true,
 		"enabled": true,
         "ignored_scopes": [
