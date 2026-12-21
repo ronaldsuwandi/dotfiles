@@ -82,5 +82,6 @@
     "commit": "",
     "pr": "",
     "sessionUrl": false
-  }
+  },
+  "disableClaudeAiConnectors": true
 }
