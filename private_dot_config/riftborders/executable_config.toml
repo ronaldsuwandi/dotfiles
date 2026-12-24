@@ -1,5 +1,5 @@
 color = "glow(#e55cffb3)"
-# inactive_color = "#e5e5e5"
+inactive_color = "glow(#e5e5e5b3)"
 width = 4
 corner_radius = "auto"
 placement = "inside"
