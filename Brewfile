@@ -9,7 +9,7 @@ tap "msitarzewski/brew-browser", trusted: true
 tap "jurplel/tap", trusted: true
 tap "laishulu/homebrew", trusted: true
 tap "malik1942/calmmouse", trusted: true
-tap "stablyai/orca", trusted: true
+#tap "stablyai/orca", trusted: true
 
 # Brew apps
 # cliclick to simulate keyboard/mouse from terminal/cli - not needed
@@ -96,7 +96,7 @@ cask "obsidian"
 # omnidisksweeper for cleaning up storage
 cask "omnidisksweeper"
 # orca for agent orchestrator
-cask "stablyai/orca/orca"
+#cask "stablyai/orca/orca"
 # pearcleaner for cleanup post-app installation
 cask "pearcleaner"
 # cask "postman"
