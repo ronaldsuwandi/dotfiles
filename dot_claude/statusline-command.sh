@@ -77,10 +77,13 @@ out="${C3}${cwd_display}${R}"
 out+="${SEP}${C5}${model_display_name}${R}"
 out+="${SEP}${C2}⏱ ${R}${C7}$(fmt_dur "${duration_ms}")${R} ${C2}⧗ $(fmt_dur "${api_duration_ms}")${R}"
 out+="${SEP}${C9}+$(number "${lines_added}")${R} ${C10}-$(number "${lines_removed}")${R}"
-out+="${SEP}${C3}ctx: ${R}$(bar "${context_pct}" "${C6}" "${C12}") ${C3}${context_pct}%${R}"
-out+="${SEP}${C3}↓$(number "${tokens_in}")${R}"
-out+="${SEP}${C5}↑$(number "${tokens_out}")${R}"
-out+="${SEP}${C3}\$${total_cost}${R}"
-out+="${SEP}${C3}⚡ ${R}$(bar "${cache_pct}" "${C12}" "${C6}") ${C3}${cache_pct}%${R}"
+out2="${C3}\$${total_cost}${R}"
+out2+="${SEP}${C3}ctx: ${R}$(bar "${context_pct}" "${C6}" "${C12}") ${C3}${context_pct}%${R}"
+out2+="${SEP}${C3}↓$(number "${tokens_in}")${R}"
+out2+="${SEP}${C5}↑$(number "${tokens_out}")${R}"
+out2+="${SEP}${C3}⚡ ${R}$(bar "${cache_pct}" "${C12}" "${C6}") ${C3}${cache_pct}%${R}"
 
-printf "%b" "$out"
+# shortcut: fixed cutoff, long paths/branches can still get cut off; raise 120 if that happens
+if [ "${COLUMNS:-80}" -lt 120 ]; then out+="\n"; else out+="$SEP"; fi
+
+printf "%b" "${out}${out2}"
