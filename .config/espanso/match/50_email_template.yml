@@ -1,0 +1,30 @@
+# Monday and Friday of the current week, e.g. "28 Dec"
+global_vars:
+  - name: monday
+    type: shell
+    params:
+      cmd: "/bin/date -v-mon +'%-d %b'"
+      shell: sh
+      macos_override_path: false
+  - name: friday
+    type: shell
+    params:
+      cmd: "/bin/date -v-mon -v+4d +'%-d %b'"
+      shell: sh
+      macos_override_path: false
+
+matches:
+  - trigger: "/weekt"
+    replace: |
+      Weekly summary ({{monday}} - {{friday}})
+
+  - trigger: "/weekb"
+    replace: |+
+      Hi,
+
+      Below is the weekly summary for {{monday}} - {{friday}}
+      $|$
+
+
+      Thanks,
+      Ronald

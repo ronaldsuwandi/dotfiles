@@ -80,6 +80,9 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting chezmoi)
 
+# Homebrew PATH and completions; must run before oh-my-zsh runs compinit
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -112,15 +115,18 @@ source $ZSH/oh-my-zsh.sh
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 function command_not_found_handler() { 
-	echo "zsh: command not found: $1";
-	figlet -froman "lol - $*" 
+	echo "zsh: command not found: $1" >&2
+	figlet -froman "lol - $*" >&2
+	return 127
 }
 
-# execute new zsh instance and using fc -p to make it in memory
+# start a zsh whose history stays in memory (HISTFILE is unset below)
 function pzsh() {
     echo "Starting new private zsh session..."
-    ZSH_PRIVATE_MODE=1 zsh -c "fc -p; zsh"
+    ZSH_PRIVATE_MODE=1 zsh
 }
+# must run after oh-my-zsh, which sets HISTFILE
+[[ -n $ZSH_PRIVATE_MODE ]] && unset HISTFILE
 
 alias ls="ls -lFG"
 alias ll="ls -lFGh"
@@ -128,21 +134,13 @@ alias icat="kitty icat"
 
 unset VCS_STATUS_TAG
 
-# Set PATH, MANPATH, etc., for Homebrew.
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
 # [Option-RightArrow] - move forward one word
 bindkey '^[[1;3C' forward-word
 # [Option-LeftArrow] - move backward one word
 bindkey '^[[1;3D' backward-word
 
 export GOPATH=~/Go
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/graalvm-community-openjdk-21/Contents/Home
-export PATH=$HOME/.docker/bin:$JAVA_HOME/bin:./node_modules/bin:$GOPATH/bin:$PATH
-
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="$HOME/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
+export PATH=$GOPATH/bin:$PATH
 
 # Created by `pipx` on 2024-05-24 02:33:00
 export PATH="$PATH:$HOME/.local/bin"
@@ -150,7 +148,6 @@ export PATH="$PATH:$HOME/.local/bin"
 # For any custom local only (api credentials) use a separate .zshrc_local file
 [[ -f ~/.zshrc_local ]] && source ~/.zshrc_local
 
-export PATH="$HOME/.asdf/bin:$HOME/.asdf/shims:$PATH"
 export DOCKER_HOST=unix://$HOME/.colima/docker.sock
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 
@@ -169,8 +166,3 @@ eval "$(mise activate zsh)"
     (( b + m )) && osascript -e "display notification \"brew: $b, mise: $m\" with title \"Updates available\""
   } &>/dev/null &!
 }
-
-# THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-

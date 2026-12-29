@@ -2,6 +2,11 @@
   "env": {
     "EDITOR": "subl -w"
   },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "permissions": {
     "allow": [
       "Read(//tmp/**)",
@@ -46,6 +51,7 @@
     ],
     "defaultMode": "default"
   },
+  "disableClaudeAiConnectors": true,
   "statusLine": {
     "type": "command",
     "command": "bash $HOME/.claude/statusline-command.sh"
@@ -73,15 +79,12 @@
       }
     }
   },
-  "effortLevel": "high",
+  "clawdFileProgressEnabled": true,
   "tui": "fullscreen",
   "autoCompactEnabled": true,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  },
-  "disableClaudeAiConnectors": true
+  "modelSettings": {
+    "claude-opus-5-6": {}
+  }
 }

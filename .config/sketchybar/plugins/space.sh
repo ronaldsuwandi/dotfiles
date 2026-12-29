@@ -8,4 +8,4 @@ else
   SPACE_ICON_COLOR=$ICON_COLOR
 fi
 
-sketchybar --set "$NAME" background.drawing="$SELECTED" icon.color="$SPACE_ICON_COLOR"
+sketchybar --set "$NAME" background.drawing="$SELECTED" icon.color="$SPACE_ICON_COLOR" icon.background.color=0x00000000
