@@ -46,7 +46,7 @@ sketchybar --add item spacer_focus left \
   --set spacer_focus background.padding_left=$SPACER_PADDING
 
 # apps
-APP_SLOTS=12 # fixed pool, list_apps.sh fills and hides them; apps past it go under app.more ("…")
+APP_SLOTS=12 # fixed pool, list_apps.sh fills and hides them; windows past it go under app.more ("…")
 for i in $(seq 1 "$APP_SLOTS") more; do
   sketchybar --add item app."$i" left \
     --set app."$i" drawing=off script="[ \"\$SENDER\" = mouse.entered ] && $PLUGIN_DIR/hover.sh || $PLUGIN_DIR/app_click.sh --leave app.$i" \

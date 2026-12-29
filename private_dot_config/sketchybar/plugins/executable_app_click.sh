@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# click on an app name: focus its only window, or list its windows in a popup
-# args: one or more app keys ("…" passes several), or --floating for all floating windows
+# focus a window, or list several in a popup to pick from
+# args: window ids ("…" passes several), or --floating for all floating windows
 source "$HOME/.config/sketchybar/variables.sh"
 
 # --leave <item>: clear its hover tint and close its popup, unless the pointer is still on the item
@@ -20,19 +20,26 @@ fi
 rows=()
 while IFS= read -r line; do
   rows+=("$line")
-done < <(paneru query state | jq -r --arg host "$NAME" '
-  first(.virtual_workspaces[] | select(.active)) | .windows[]
+done < <(paneru query state | jq -r '
+  first(.virtual_workspaces[] | select(.active)) | .windows as $all | $all[]
   | select(if $ARGS.positional == ["--floating"] then .floating
-      else .floating == false and ((.bundle_id // .app_name) | IN($ARGS.positional[])) end)
-  | [.window_id, (if (.title // "") == "" then .app_name
-      else (if .floating or $host == "app.more" then .app_name + ": " else "" end) + .title[0:60] end)] | @tsv' --args -- "$@")
+      else (.window_id | tostring | IN($ARGS.positional[])) end)
+  | . as $w
+  # paneru focuses by column, and scrolls to tabbed windows where yabai does not. it cannot pick
+  # a floating window or a specific one in a stack, so those go through yabai
+  | [.window_id, (if .floating or .column == null
+        or any($all[]; .floating == false and .column == $w.column and .row != $w.row)
+      then "yabai -m window --focus \(.window_id)"
+      else "paneru send-cmd window focus \(.column + 1)" end), (if (.title // "") == "" then .app_name
+      else .app_name + ": " + .title[0:60] end)] | @tsv' --args -- "$@")
 
 WAS_OPEN=$(sketchybar --query "$NAME" | jq -r '.popup.drawing')
 sketchybar --set '/^app\..*/' popup.drawing=off
 [[ ${#rows[@]} -eq 0 ]] && exit
 
 if [[ ${#rows[@]} -eq 1 ]]; then
-  yabai -m window --focus "${rows[0]%%$'\t'*}"
+  IFS=$'\t' read -r _ focus_cmd _ <<<"${rows[0]}"
+  $focus_cmd
   exit
 fi
 [[ "$WAS_OPEN" == "on" ]] && exit # second click closes
@@ -53,8 +60,8 @@ for ((i = 0; i < ${#rows[@]}; i++)); do
   next=""
   [[ -n "${rows[i+1]}" ]] && next="--set app_window.${rows[i+1]%%$'\t'*} background.drawing=off"
   args+=(--add item "app_window.$id" "popup.$NAME"
-         --set "app_window.$id" label="${row#*$'\t'}" label.padding_left=20 label.padding_right=20 $line
-               click_script="sketchybar --set $NAME popup.drawing=off; NAME=$NAME SENDER=mouse.exited $PLUGIN_DIR/hover.sh; yabai -m window --focus $id"
+         --set "app_window.$id" label="${row##*$'\t'}" label.padding_left=20 label.padding_right=20 $line
+               click_script="sketchybar --set $NAME popup.drawing=off; NAME=$NAME SENDER=mouse.exited $PLUGIN_DIR/hover.sh; $PLUGIN_DIR/app_click.sh $id"
                script="case \"\$SENDER\" in mouse.entered) sketchybar $reset --set app_window.$id $hover $next ;; mouse.exited) $PLUGIN_DIR/app_click.sh --leave $NAME ;; esac"
          --subscribe "app_window.$id" mouse.entered mouse.exited)
 done

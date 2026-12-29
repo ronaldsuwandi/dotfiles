@@ -64,7 +64,9 @@ New windows are managed automatically (config: `paneru/paneru.toml`). Apps that 
 - **Left:** space indicators 1–10 · apps in the current space, in paneru's order (focused one highlighted)
 - **Right:** battery % · volume icon · input source · window count · any floating windows, marked with a floating icon
 
-Each app is listed once and is clickable. With one window, clicking focuses it. With several, it opens a popup of window titles to pick from. The floating item works the same way across all floating windows. Up to 12 apps are shown (`APP_SLOTS` in `items.sh`), and the rest are grouped under a clickable `…`. Windows are looked up through paneru, and yabai focuses the chosen one by window ID.
+Each window is listed by its app name, in the order paneru reports them, and clicking a name focuses that window. Tabs of one window (Finder) count as a single entry: paneru reports them as separate windows sharing a column and row. Up to 12 windows are shown (`APP_SLOTS` in `items.sh`), and the rest are grouped under a clickable `…`. That and the floating item open a popup of window titles when they cover more than one window.
+
+Clicks look up the window in paneru, then focus it with `paneru send-cmd window focus <column>`, which also scrolls to windows with tabs (yabai doesn't always). yabai is only used where a column number isn't enough: floating windows, and windows stacked in the same column.
 
 Side app labels (left/right of the focused one) shrink to 9pt when the notch is active, 10.5pt otherwise (lid closed / external display only) — keeps them legible without running under the notch.
 
@@ -78,10 +80,10 @@ Space-focus click/keybind logic (highlight the focused space, set icon colors, s
 
 ### Pointer helper
 
-Clickable items get a highlight on hover, and app popups close when the mouse leaves them. Both need to know where the pointer really is, which sketchybar can't report. Its enter/exit events aren't enough by themselves:
+Clickable items get a highlight on hover, and popups close when the mouse leaves them. Both need to know where the pointer really is, which sketchybar can't report. Its enter/exit events aren't enough by themselves:
 
-- `mouse.exited.global` doesn't fire when leaving an app popup, because the rows cover the whole popup.
-- Opening a popup sends a false `mouse.exited` for the app, even though the pointer hasn't moved.
+- `mouse.exited.global` doesn't fire when leaving a popup, because the rows cover the whole popup.
+- Opening a popup sends a false `mouse.exited` for the item it belongs to, even though the pointer hasn't moved.
 - Each event runs its own script, so on fast moves an "enter" can finish after its "exit" and leave a highlight stuck.
 
 So `plugins/pointer_on.sh` compares the pointer position with the item's position on screen. It gets the pointer position from the first of these that works:

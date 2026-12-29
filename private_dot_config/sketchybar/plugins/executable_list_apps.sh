@@ -42,36 +42,35 @@ app=(
   drawing=on
 )
 
-# line 1: floating names, line 2: window count, then one line per tiled app (key, focused, name)
-# in paneru's on-screen order of each app's first window. key is shell-quoted for click_script
+# line 1: floating names, line 2: window count, then one line per tiled window (id, focused, app name)
+# in the order paneru reports them. native tabs (Finder) come as windows sharing a column and row,
+# active tab first, so those count as one window
 fields=()
 while IFS= read -r line; do
   fields+=("$line")
 done < <(jq -r '
   (.active.focused_window_id // 0) as $fid
   | first(.virtual_workspaces[] | select(.active == true)) | .windows as $windows
+  | ($windows | map(select(.floating == false)) | group_by([.column // .window_id, .row])) as $tiled
   | ($windows | map(select(.floating == true))
      | reduce .[] as $w ({}; . + {($w.bundle_id): $w.app_name}) | [.[]] | join("  |  ")),
-    ($windows | length | tostring),
-    ($windows | map(select(.floating == false)) | to_entries
-     | group_by(.value.bundle_id // .value.app_name) | sort_by(.[0].key) | .[]
-     | [(.[0].value | (.bundle_id // .app_name) | @sh), any(.[]; .value.window_id == $fid), .[0].value.app_name]
-     | @tsv)
+    (($windows | map(select(.floating == true)) | length) + ($tiled | length) | tostring),
+    ($tiled[] | [.[0].window_id, any(.[]; .window_id == $fid), .[0].app_name] | @tsv)
 ' <<<"$STATE")
 
 apps_float="${fields[0]}"
 window_count="${fields[1]}"
 
 app_args=()
-# item, focused, label, then the shell-quoted app keys its click covers (none = hide the item)
+# item, focused, label, then the window ids its click covers (none = hide the item)
 set_app() {
-  local item="$1" focused="$2" label="$3" keys="$4"
-  if [[ -z "$keys" ]]; then
+  local item="$1" focused="$2" label="$3" ids="$4"
+  if [[ -z "$ids" ]]; then
     app_args+=(--set "$item" drawing=off popup.drawing=off label.background.color=0x00000000) # a hidden item gets no mouse.exited
     return
   fi
   app_args+=(--set "$item" "${app[@]}" label="$label" background.drawing=on
-             click_script="$PLUGIN_DIR/app_click.sh $keys")
+             click_script="$PLUGIN_DIR/app_click.sh $ids")
   if [[ "$focused" == "true" ]]; then
     app_args+=(background.color=$OVERLAY label.color=$WHITE label.font.size=$FONT_SIZE
                label.background.color=0x00000000) # drop the hover tint, see hover.sh
@@ -82,18 +81,18 @@ set_app() {
 }
 
 for ((i = 1; i <= APP_SLOTS; i++)); do
-  IFS=$'\t' read -r key focused name <<<"${fields[i+1]}"
-  set_app "app.$i" "$focused" "$name" "$key"
+  IFS=$'\t' read -r id focused name <<<"${fields[i+1]}"
+  set_app "app.$i" "$focused" "$name" "$id"
 done
 
-# apps that didn't fit share one "…" item, highlighted if one of them is focused
-more_keys="" more_focused=false
+# windows that didn't fit share one "…" item, highlighted if one of them is focused
+more_ids="" more_focused=false
 for line in "${fields[@]:APP_SLOTS+2}"; do
-  IFS=$'\t' read -r key focused name <<<"$line"
-  more_keys+="$key "
+  IFS=$'\t' read -r id focused name <<<"$line"
+  more_ids+="$id "
   [[ "$focused" == "true" ]] && more_focused=true
 done
-set_app app.more "$more_focused" "…" "$more_keys"
+set_app app.more "$more_focused" "…" "$more_ids"
 
 float_args_fn() {
   local label="$1"
