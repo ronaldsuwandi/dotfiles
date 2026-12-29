@@ -61,9 +61,10 @@ New windows are managed automatically (config: `paneru/paneru.toml`). Apps that 
 
 [Sketchybar](https://github.com/FelixKratz/SketchyBar) at the top of the screen. Colours are a light blue theme matching the current wallpaper/setup rather than a fixed palette. Labels and icon glyphs (space numbers, window/float indicators) both use the native macOS system font (SF Pro), with symbols sourced via the SF Symbols app (`brew install sf-symbols`, in the Brewfile — must be installed first).
 
-- **Left:** space indicators 1–10
-- **Center:** focused app name + icon · floating indicator when the focused window is floating
-- **Right:** apps in the current space — paneru's managed windows in order (focused one marked `‹ ›`) · battery % · volume icon · input source · window count · any floating windows (detected via yabai) marked with a floating icon
+- **Left:** space indicators 1–10 · apps in the current space, in paneru's order (focused one highlighted)
+- **Right:** battery % · volume icon · input source · window count · any floating windows, marked with a floating icon
+
+Each app is listed once and is clickable. With one window, clicking focuses it. With several, it opens a popup of window titles to pick from. The floating item works the same way across all floating windows. Up to 12 apps are shown (`APP_SLOTS` in `items.sh`), and the rest are grouped under a clickable `…`. Windows are looked up through paneru, and yabai focuses the chosen one by window ID.
 
 Side app labels (left/right of the focused one) shrink to 9pt when the notch is active, 10.5pt otherwise (lid closed / external display only) — keeps them legible without running under the notch.
 
@@ -74,6 +75,23 @@ Since paneru has no per-action hooks of its own, sketchybar stays in sync via a 
 The input-source indicator shows `A` (ABC), `あ` (hiragana) or `カ` (katakana) in a rounded box, and clicking it toggles ABC ⇄ hiragana. The skhd input-source bindings (`Ctrl+Shift+J/K/;`) fire a custom `input_change` event for an instant update. The native `Ctrl+Shift+L` shortcut can't fire events, so the item also polls every 3s as a fallback. Mode switching uses [`macism`](https://github.com/laishulu/macism) (in the Brewfile). The Japanese IME's alphanumeric mode is removed on purpose, so English is always plain ABC and backslash never turns into ¥.
 
 Space-focus click/keybind logic (highlight the focused space, set icon colors, switch via `paneru send-cmd desktop focus`) is consolidated in `plugins/focus_space.sh`, called from the sketchybar space items' click handler.
+
+### Pointer helper
+
+Clickable items get a highlight on hover, and app popups close when the mouse leaves them. Both need to know where the pointer really is, which sketchybar can't report. Its enter/exit events aren't enough by themselves:
+
+- `mouse.exited.global` doesn't fire when leaving an app popup, because the rows cover the whole popup.
+- Opening a popup sends a false `mouse.exited` for the app, even though the pointer hasn't moved.
+- Each event runs its own script, so on fast moves an "enter" can finish after its "exit" and leave a highlight stuck.
+
+So `plugins/pointer_on.sh` compares the pointer position with the item's position on screen. It gets the pointer position from the first of these that works:
+
+| | Time per lookup | Needs |
+|---|---|---|
+| `plugins/pointer`, compiled from `pointer.swift` | ~8ms | Apple's command line tools, only to build it |
+| `osascript` (fallback) | ~50ms | nothing |
+
+`sketchybarrc` compiles the helper on load if it's missing or `pointer.swift` is newer. Only the source is in the repo, since the binary is specific to the Mac's architecture. Without the command line tools (`xcode-select --install`) the build is skipped and the fallback is used, so everything still works.
 
 ---
 

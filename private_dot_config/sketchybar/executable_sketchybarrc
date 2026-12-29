@@ -36,6 +36,11 @@ sketchybar --default "${default[@]}" --bar "${bar[@]}"
 
 sketchybar --add event paneru_manage_change
 
+# (re)build the pointer helper when it is missing or its source changed. needs the command line
+# tools, without them pointer_on.sh falls back to osascript
+[[ "$PLUGIN_DIR/pointer" -nt "$PLUGIN_DIR/pointer.swift" ]] || { xcode-select -p >/dev/null 2>&1 &&
+  swiftc -O "$PLUGIN_DIR/pointer.swift" -o "$PLUGIN_DIR/pointer"; }
+
 source "items.sh"
 
 # one listener only: config reloads re-run this file

@@ -1,6 +1,7 @@
 **/.DS_Store
 .claude/plugins
 .zshrc_local
+.config/sketchybar/plugins/pointer
 Library/Application Support/Sublime Text/Packages/User/*.cache
 README.md
 render_macos_output.sh

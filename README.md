@@ -24,6 +24,16 @@ Before trusting it, preview what it would actually remove:
 chezmoi apply --dry-run --verbose
 ```
 
+## Sketchybar pointer helper
+
+Sketchybar can't report where the mouse is, and its "mouse left" events aren't reliable enough on their own to close popups and clear hover highlights. `plugins/pointer_on.sh` checks the real pointer position instead, using a small Swift program:
+
+- **Source:** [`pointer.swift`](private_dot_config/sketchybar/plugins/pointer.swift) is in the repo. The compiled `pointer` binary isn't, and is listed in `.chezmoiignore`.
+- **Build:** automatic. `sketchybarrc` compiles it on load if it's missing or the source changed. This needs Apple's command line tools (`xcode-select --install`).
+- **Fallback:** without the tools, or if the binary can't run, `pointer_on.sh` uses `osascript` instead. Everything still works, each check is just slower (about 50ms instead of 8ms).
+
+More detail in the [docs](docs/index.md#pointer-helper).
+
 ## Git hook setup (one-time)
 
 ```sh
