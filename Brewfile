@@ -56,6 +56,8 @@ cask "1password"
 # adguard for system wide dns blocking
 cask "adguard"
 cask "anki"
+# espanso for atext alternative
+cask "espanso"
 cask "msitarzewski/brew-browser/brew-browser"
 # Postman alternative
 cask "bruno"

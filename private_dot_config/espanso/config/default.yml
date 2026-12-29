@@ -1,0 +1,5 @@
+# Type short text, paste anything over 100 characters (same as my aText setup).
+backend: Auto
+
+# Disable the search bar shortcut (default: Option+Space)
+search_shortcut: "off"
