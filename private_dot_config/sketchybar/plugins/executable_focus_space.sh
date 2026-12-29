@@ -4,5 +4,5 @@ source "$HOME/.config/sketchybar/variables.sh"
 
 n="$1"
 # yabai -m space --focus "$n"
-sketchybar --set /space\../ background.drawing=off icon.color="$ICON_COLOR" --set space."$n" background.drawing=on icon.color="$WHITE"
+sketchybar --set /space\../ background.drawing=off icon.color="$ICON_COLOR" --set space."$n" background.drawing=on icon.color="$WHITE" icon.background.color=0x00000000
 paneru send-cmd desktop focus "$n"

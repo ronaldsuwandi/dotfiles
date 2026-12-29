@@ -38,57 +38,62 @@ app=(
   background.corner_radius=$APP_CORNER_RADIUS
   label.padding_left=10
   label.padding_right=12
-  label.background.height=$HEIGHT
   label.color=$ICON_COLOR
   drawing=on
 )
 
-# split tiled windows around the focused one (paneru's on-screen order), floating windows
-# (deduped by bundle id, ponytail: O(n^2) object-merge, fine for a handful of windows) get their own bucket;
-# ponytail: no focused tiled window (empty space / floating frontmost) -> no split point, everything goes left
+# line 1: floating names, line 2: window count, then one line per tiled app (key, focused, name)
+# in paneru's on-screen order of each app's first window. key is shell-quoted for click_script
 fields=()
 while IFS= read -r line; do
   fields+=("$line")
 done < <(jq -r '
   (.active.focused_window_id // 0) as $fid
-  | (.virtual_workspaces[] | select(.active == true) | .windows) as $windows
-  | ($windows | map(select(.floating == false))) as $tiled
-  | ($windows | map(select(.floating == true))) as $floating
-  | ($tiled | map(.window_id == $fid) | index(true)) as $idx
-  | ($tiled | if $idx == null then . else .[0:$idx] end) as $left
-  | ($tiled | if $idx == null then null else .[$idx] end) as $center
-  | ($tiled | if $idx == null then [] else .[($idx+1):] end) as $right_tiled
-  | ($floating | reduce .[] as $w ({}; . + {($w.bundle_id): $w.app_name}) | [.[]]) as $floating_names
-  | ($left | map(.app_name) | join("    ")),
-    (if $center.app_name then $center.app_name else "" end),
-    ($right_tiled | map(.app_name) | join("    ")),
-    ($floating_names | join("  |  ")),
-    ($windows | length | tostring)
+  | first(.virtual_workspaces[] | select(.active == true)) | .windows as $windows
+  | ($windows | map(select(.floating == true))
+     | reduce .[] as $w ({}; . + {($w.bundle_id): $w.app_name}) | [.[]] | join("  |  ")),
+    ($windows | length | tostring),
+    ($windows | map(select(.floating == false)) | to_entries
+     | group_by(.value.bundle_id // .value.app_name) | sort_by(.[0].key) | .[]
+     | [(.[0].value | (.bundle_id // .app_name) | @sh), any(.[]; .value.window_id == $fid), .[0].value.app_name]
+     | @tsv)
 ' <<<"$STATE")
 
-apps_left="${fields[0]}"
-center_app="${fields[1]}"
-apps_right="${fields[2]}"
-apps_float="${fields[3]}"
-window_count="${fields[4]}"
+apps_float="${fields[0]}"
+window_count="${fields[1]}"
 
-plain_args() {
-  local label="$1"; shift
-  if [[ -z "$label" ]]; then
-    args=(background.drawing=off label="" label.drawing=off)
+app_args=()
+# item, focused, label, then the shell-quoted app keys its click covers (none = hide the item)
+set_app() {
+  local item="$1" focused="$2" label="$3" keys="$4"
+  if [[ -z "$keys" ]]; then
+    app_args+=(--set "$item" drawing=off popup.drawing=off label.background.color=0x00000000) # a hidden item gets no mouse.exited
+    return
+  fi
+  app_args+=(--set "$item" "${app[@]}" label="$label" background.drawing=on
+             click_script="$PLUGIN_DIR/app_click.sh $keys")
+  if [[ "$focused" == "true" ]]; then
+    app_args+=(background.color=$OVERLAY label.color=$WHITE label.font.size=$FONT_SIZE
+               label.background.color=0x00000000) # drop the hover tint, see hover.sh
   else
-    args=("${app[@]}" background.drawing=on label="$label" label.drawing=on label.font.size=$SIDE_FONT_SIZE)
+    app_args+=(background.color=0x00000000 label.font.size=$SIDE_FONT_SIZE
+               label.padding_left=6 label.padding_right=6)
   fi
 }
 
-center_args_fn() {
-  local label="$1"
-  if [[ -z "$label" ]]; then
-    args=(background.drawing=off label="" label.drawing=off)
-  else
-    args=("${app[@]}" background.color=$OVERLAY label.color=$WHITE label="$label" label.drawing=on background.drawing=on)
-  fi
-}
+for ((i = 1; i <= APP_SLOTS; i++)); do
+  IFS=$'\t' read -r key focused name <<<"${fields[i+1]}"
+  set_app "app.$i" "$focused" "$name" "$key"
+done
+
+# apps that didn't fit share one "…" item, highlighted if one of them is focused
+more_keys="" more_focused=false
+for line in "${fields[@]:APP_SLOTS+2}"; do
+  IFS=$'\t' read -r key focused name <<<"$line"
+  more_keys+="$key "
+  [[ "$focused" == "true" ]] && more_focused=true
+done
+set_app app.more "$more_focused" "…" "$more_keys"
 
 float_args_fn() {
   local label="$1"
@@ -114,21 +119,12 @@ float_args_fn() {
   fi
 }
 
-plain_args "$apps_left"; left_args=("${args[@]}")
-center_args_fn "$center_app"; center_args=("${args[@]}")
-plain_args "$apps_right"; right_args=("${args[@]}")
 float_args_fn "$apps_float"; float_args=("${args[@]}")
 
-[[ "$window_count" -gt 0 ]] && nav_drawing=on || nav_drawing=off
-
 # single invocation -> one bar redraw instead of four, avoids the flicker
-sketchybar --set running_apps_left "${left_args[@]}" \
-           --set running_apps_updater "${center_args[@]}" \
-           --set running_apps_right "${right_args[@]}" \
+sketchybar "${app_args[@]}" \
            --set running_apps_float "${float_args[@]}" \
-           --set windows label="${window_count:-0} $WINDOWS_ICON" \
-           --set focus_left drawing=$nav_drawing \
-           --set focus_right drawing=$nav_drawing
+           --set windows label="${window_count:-0} $WINDOWS_ICON"
 done
 # ponytail: microsecond race between last pending-check and rmdir can drop one
 # event; self-heals on the next event, unlike the old 200ms drop window
