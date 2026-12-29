@@ -1,0 +1,20 @@
+matches:
+  - trigger: "/note"
+    replace: |
+      ## Facts
+      - $|$
+
+      ## Procedural
+      - 
+
+      ## Conceptual
+      - 
+
+      ## Questions
+      - 
+
+      ## See also
+      - 
+
+      ## References
+      - 

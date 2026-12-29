@@ -1,0 +1,60 @@
+matches:
+  - trigger: "/dailyJournal"
+    label: "Daily Day One journal entry"
+    replace: |+
+      # Gratitude
+      - 
+
+      # Goals
+      - 
+
+      # Today's Target
+      $|$
+
+      # Wins
+      - 
+
+      # Notes
+
+  - trigger: "/coffeeJournal"
+    label: "Coffee Day One journal entry"
+    replace: |+
+      **Brew Method**: $|$
+      **Grind Size**: 
+      **Coffee Name**: 
+      **Region & Country**: 
+      **Producer**:
+      **Varietal**:
+      **Processing Method**:
+      **Roast Date**:
+      **Roast Profile**: 
+      **Rating**:
+
+      ## Fragrance
+      - 
+
+      ## Aroma
+      - 
+
+      ## Flavour Notes
+      - 
+
+      ## Mouthfeel
+      - Juicy
+      - Silky
+      - Creamy
+      - Dry
+
+      ## Other Notes
+      - 
+      
+  - trigger: "/weeklyJournal"
+    label: "Weekly Day One journal entry"
+    replace: |
+      # Weekly Wins
+      - $|$
+
+      # Reflection
+
+
+      # Notes

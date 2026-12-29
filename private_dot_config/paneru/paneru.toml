@@ -239,3 +239,8 @@ bundle_id = "com.valvesoftware.steam.helper"
 title = ".*"
 manage = true
 floating = true
+
+[windows.cloudflare_warp]
+bundle_id = "com.cloudflare.1dot1dot1dot1.macos"
+title = ".*"
+floating = true
