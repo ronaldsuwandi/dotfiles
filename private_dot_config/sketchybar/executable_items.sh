@@ -69,7 +69,7 @@ sketchybar --add item running_apps_updater left \
 #   --set clock icon.drawing=off update_freq=20 script="$PLUGIN_DIR/clock.sh" padding_right="$SPACER_PADDING"
 
 sketchybar --add item clock_padding right \
-  --set clock_padding background.padding_right=110
+  --set clock_padding background.padding_right=140
 
 # battery
 sketchybar --add item battery right \
