@@ -9,6 +9,7 @@ eval "$(echo "$input" | jq -r '
     @sh "model_display_name=\(.model.display_name // "")",
     @sh "context_pct=\(.context_window.used_percentage // 0 | floor)",
     @sh "total_cost=\(.cost.total_cost_usd // 0)",
+    @sh "cost_color=\(if .rate_limits or (.cost.total_cost_usd // 0) == 0 then "C3" else "C14" end)",
     @sh "tokens_in=\(.context_window.total_input_tokens // 0)",
     @sh "tokens_out=\(.context_window.total_output_tokens // 0)",
     @sh "duration_ms=\(.cost.total_duration_ms // 0)",
@@ -38,6 +39,7 @@ C10='\033[38;2;247;118;142m'
 C11='\033[38;2;220;200;60m'
 C12='\033[38;2;220;60;60m'
 C13='\033[38;2;55;55;55m'
+C14='\033[1;38;2;255;140;0m'
 SEP="${C2} › ${R}"
 
 number() {
@@ -77,7 +79,8 @@ out="${C3}${cwd_display}${R}"
 out+="${SEP}${C5}${model_display_name}${R}"
 out+="${SEP}${C2}⏱ ${R}${C7}$(fmt_dur "${duration_ms}")${R} ${C2}⧗ $(fmt_dur "${api_duration_ms}")${R}"
 out+="${SEP}${C9}+$(number "${lines_added}")${R} ${C10}-$(number "${lines_removed}")${R}"
-out2="${C3}\$${total_cost}${R}"
+# Bold orange cost = API billing (rate_limits is only sent for subscriptions, after the first reply)
+out2="${!cost_color}\$${total_cost}${R}"
 out2+="${SEP}${C3}ctx: ${R}$(bar "${context_pct}" "${C6}" "${C12}") ${C3}${context_pct}%${R}"
 out2+="${SEP}${C3}↓$(number "${tokens_in}")${R}"
 out2+="${SEP}${C5}↑$(number "${tokens_out}")${R}"
