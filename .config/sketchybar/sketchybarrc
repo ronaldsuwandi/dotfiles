@@ -25,7 +25,6 @@ bar=(
 	padding_right=$BAR_PADDING_RIGHT
 	padding_left=$BAR_PADDING_LEFT
 	margin=0
-	blur_radius=$BAR_BLUR_RADIUS
 	notch_width=$BAR_NOTCH_WIDTH
 	font_smoothing=on
 	topmost=false
