@@ -62,14 +62,14 @@ sketchybar --add item running_apps_updater left \
   --subscribe running_apps_updater space_windows_change \
   --subscribe running_apps_updater paneru_manage_change \
   --subscribe running_apps_updater front_app_switched \
-  --subscribe running_apps_updater system_woke
+  --subscribe running_apps_updater system_woke display_change
 
 # date/time
-# sketchybar --add item clock right \
-#   --set clock icon.drawing=off update_freq=20 script="$PLUGIN_DIR/clock.sh" padding_right="$SPACER_PADDING"
+sketchybar --add item clock right \
+  --set clock icon.drawing=off update_freq=20 script="$PLUGIN_DIR/clock.sh" padding_right="$SPACER_PADDING"
 
-sketchybar --add item clock_padding right \
-  --set clock_padding background.padding_right=140
+# sketchybar --add item clock_padding right \
+#   --set clock_padding background.padding_right=140
 
 # battery
 sketchybar --add item battery right \
@@ -98,10 +98,10 @@ sketchybar --add slider volume_slider popup.volume 130 \
   --set volume_slider "${volume_slider[@]}" \
   --subscribe volume_slider mouse.clicked
 
-# input source: skhd fires input_change; slow poll catches the native ctrl+shift+l
-sketchybar --add event input_change
+# input source: macOS announces every change, skhd also triggers input_change
+sketchybar --add event input_change com.apple.Carbon.TISNotifySelectedKeyboardInputSourceChanged
 sketchybar --add item input right \
-  --set input icon.drawing=off update_freq=3 updates=on script="$PLUGIN_DIR/hover.sh || $PLUGIN_DIR/input.sh" \
+  --set input icon.drawing=off updates=on script="$PLUGIN_DIR/hover.sh || $PLUGIN_DIR/input.sh" \
               label.width=26 label.align=center padding_right=$RIGHT_ITEM_GAP \
               background.drawing=on background.color=0x00000000 background.height=20 \
               background.border_width=1 background.border_color=$ICON_COLOR background.corner_radius=5 \

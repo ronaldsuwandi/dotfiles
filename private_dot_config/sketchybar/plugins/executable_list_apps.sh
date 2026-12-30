@@ -2,30 +2,40 @@
 
 LOCKFILE="/tmp/sketchybar_list_apps.lock"
 PENDING="/tmp/sketchybar_list_apps.pending"
+SIDE_FONT_SIZE_CACHE="/tmp/sketchybar_side_font_size"
+
+# before the lock, so the recheck happens even if another run is the updater
+[[ "$SENDER" == "system_woke" || "$SENDER" == "display_change" ]] && rm -f "$SIDE_FONT_SIZE_CACHE"
 
 # every event marks work as pending, then tries to become the updater.
 # if someone else holds the lock, they'll see $PENDING and do another pass —
 # events are coalesced, never dropped (this was the stuck-floating bug).
 touch "$PENDING"
-mkdir "$LOCKFILE" 2>/dev/null || exit 0   # mkdir is atomic, unlike touch
+if ! mkdir "$LOCKFILE" 2>/dev/null; then   # mkdir is atomic, unlike touch
+  # a killed or hung updater never unlocks: take over once its lock is 5s old
+  now=$(date +%s)
+  (( now - $(stat -f %m "$LOCKFILE" 2>/dev/null || echo "$now") > 5 )) || exit 0
+  rmdir "$LOCKFILE" 2>/dev/null
+  mkdir "$LOCKFILE" 2>/dev/null || exit 0
+fi
 trap 'rmdir "$LOCKFILE"' EXIT
 
 source "$HOME/.config/sketchybar/variables.sh" # Loads all defined colors
 
+while [ -f "$PENDING" ]; do
+rm -f "$PENDING"
+sleep 0.05
+touch -c "$LOCKFILE" # still alive, see the stale check
+
 # lid closed (clamshell, external-only) is the only case where the notch isn't in play
-# ponytail: clamshell state rarely changes, only recheck on wake/first run instead of every event.
+# ponytail: clamshell state rarely changes, only recheck on wake/display change/first run (see top).
 # cache file holds the resolved SIDE_FONT_SIZE value itself (10.5 clamshell / 9.0 notch), not raw ioreg output
-SIDE_FONT_SIZE_CACHE="/tmp/sketchybar_side_font_size"
-if [[ "$SENDER" == "system_woke" || ! -s "$SIDE_FONT_SIZE_CACHE" ]]; then
+if [[ ! -s "$SIDE_FONT_SIZE_CACHE" ]]; then
   IOREG_OUT=$(ioreg -r -k AppleClamshellState -d 4 2>/dev/null)
   [[ "$IOREG_OUT" == *'"AppleClamshellState" = Yes'* ]] && echo 10.5 > "$SIDE_FONT_SIZE_CACHE" || echo 9.0 > "$SIDE_FONT_SIZE_CACHE"
 fi
 SIDE_FONT_SIZE=$(<"$SIDE_FONT_SIZE_CACHE")
 : "${SIDE_FONT_SIZE:=9.0}" # default to 9.0 (notch, non-clamshell) if the cache is somehow still missing/empty
-
-while [ -f "$PENDING" ]; do
-rm -f "$PENDING"
-sleep 0.05
 
 # paneru now reports floating (unmanaged) windows inline via the `floating`
 # flag, and tracks focus correctly even onto floating windows — no more
