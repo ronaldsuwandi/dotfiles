@@ -4,18 +4,6 @@ layout: single
 author_profile: false
 ---
 
-<style>
-/* the theme's monospace font draws ⌃⌥⇧⌘ too small to read */
-.shortcuts td:first-child code { font-family: system-ui, sans-serif; font-size: 1.1em; letter-spacing: 0.1em; white-space: nowrap; }
-/* 600px matches the theme's $small breakpoint */
-@media (max-width: 600px) {
-  .shortcuts thead { display: none; }
-  .shortcuts tbody, .shortcuts tr, .shortcuts td { display: block; }
-  .shortcuts tr { padding: 0.5em 0; border-bottom: 1px solid #ccc; }
-  .shortcuts td { padding: 0.15em 0; border: 0; }
-}
-</style>
-
 ## dotfiles
 
 My personal dotfiles primarily for macOS. Managed using [chezmoi](https://www.chezmoi.io). Browse the [rendered files](https://github.com/ronaldsuwandi/dotfiles/tree/rendered).

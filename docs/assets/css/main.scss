@@ -1,0 +1,39 @@
+---
+search: false
+---
+
+@charset "utf-8";
+
+// Replaces the theme's main.scss: these two imports are the theme itself
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+// The theme has no setting to turn the masthead off; the skip link targets it
+.masthead,
+.skip-links a[href="#site-nav"] {
+  display: none;
+}
+
+// The theme floats the page to the right on wide screens
+.page {
+  float: none;
+  margin-inline: auto;
+}
+
+.shortcuts {
+  // The theme's monospace font draws the Mac key symbols too small to read
+  td:first-child code {
+    font-family: system-ui, sans-serif;
+    font-size: 1.1em;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  // Stack each row on small screens
+  @media (max-width: $small) {
+    thead { display: none; }
+    tbody, tr, td { display: block; }
+    tr { padding: 0.5em 0; border-bottom: 1px solid $border-color; }
+    td { padding: 0.15em 0; border: 0; }
+  }
+}
