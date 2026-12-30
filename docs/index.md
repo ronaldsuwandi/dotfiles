@@ -4,6 +4,18 @@ layout: single
 author_profile: false
 ---
 
+<style>
+/* the theme's monospace font draws ⌃⌥⇧⌘ too small to read */
+.shortcuts td:first-child code { font-family: system-ui, sans-serif; font-size: 1.1em; letter-spacing: 0.1em; white-space: nowrap; }
+/* 600px matches the theme's $small breakpoint */
+@media (max-width: 600px) {
+  .shortcuts thead { display: none; }
+  .shortcuts tbody, .shortcuts tr, .shortcuts td { display: block; }
+  .shortcuts tr { padding: 0.5em 0; border-bottom: 1px solid #ccc; }
+  .shortcuts td { padding: 0.15em 0; border: 0; }
+}
+</style>
+
 ## dotfiles
 
 My personal dotfiles primarily for macOS. Managed using [chezmoi](https://www.chezmoi.io). Browse the [rendered files](https://github.com/ronaldsuwandi/dotfiles/tree/rendered).
@@ -16,36 +28,39 @@ My personal dotfiles primarily for macOS. Managed using [chezmoi](https://www.ch
   <figcaption style="margin-left: auto; margin-right: auto;">paneru + sketchybar + skhd + yabai in action</figcaption>
 </figure>
 
+Keys: ⌃ Control · ⌥ Option · ⇧ Shift · ⌘ Command · ↩ Return
+
 ## paneru + skhd — current
 
 Window management via [paneru](https://github.com/karinushka/paneru), a sliding window manager for macOS — windows slide into column positions rather than classic BSP tiling. Shortcuts via skhd, routed through `paneru send-cmd`.
 
 ### skhd keybindings
 
-| Shortcut                                | Action                                               |
-|:----------------------------------------|:-----------------------------------------------------|
-| `Cmd+Alt+Arrow`                         | Focus window                                         |
-| `Cmd+Alt+Ctrl+Left/Right`               | Focus first/last window                              |
-| `Cmd+Alt+1–9` / `Cmd+Alt+0`              | Focus nth window (0 = last)                          |
-| `Cmd+Alt+Shift+Arrow`                   | Swap window                                          |
-| `Cmd+Ctrl+Shift+Left/Right`             | Swap with first/last                                 |
-| `Cmd+Alt+Ctrl+Down/Up`                  | Shrink/grow column                                   |
-| `Cmd+Alt+Space` / `Cmd+Alt+Shift+Space` | Stack / unstack window                               |
-| `Cmd+Alt+Return`                        | Fullwidth window                                     |
-| `Cmd+Alt+F`                             | Toggle managed/floating                              |
-| `Cmd+Alt+C`                             | Center window                                        |
-| `Cmd+Alt+Ctrl+=`                        | Equalize columns widths                              |
-| `Cmd+Alt+Ctrl+-`                        | Equalize columns heights                             |
-| `Cmd+Alt+U`                             | Focus a floating/managed window (toggle)             |
-| `Ctrl+1–0`                              | Switch to space 1–10 (instant, no swipe animation)   |
-| `Ctrl+Left/Right`                       | Previous/next space (instant, no swipe animation)    |
-| `Ctrl+Shift+1–0`                        | Move window to space 1–10                            |
-| `Cmd+Ctrl+Alt+Shift+Left/Up/Right/Down` | Quarter corners: yabai-only, via `yabai_grid.sh`     |
-| `Cmd+Ctrl+Alt+Shift+-`                  | Center horizontally: yabai-only, via `yabai_grid.sh` |
-| `Cmd+Ctrl+Alt+Shift+\|`                 | Center vertically: yabai-only, via `yabai_grid.sh`   |
-| `Cmd+Alt+M`                             | Focus the native menu bar by sending macOS's built-in `Ctrl+F2`, since sketchybar sits on top and covers it |
-| `Ctrl+Shift+J` / `Ctrl+Shift+K`         | Input source: hiragana / katakana (via `macism`)     |
-| `Ctrl+Shift+;`                          | Input source: ABC (English)                          |
+| Shortcut                                  | Action |
+|:------------------------------------------|:-------|
+| `⌥⌘←/↑/↓/→`                               | Focus window |
+| `⌃⌥⌘←/→`                                  | Focus first/last window |
+| `⌥⌘1–9` / `⌥⌘0`                           | Focus nth window (0 = last) |
+| `⌥⇧⌘←/↑/↓/→`                              | Swap window |
+| `⌃⇧⌘←/→`                                  | Swap with first/last |
+| `⌃⌥⌘↓/↑`                                  | Shrink/grow column |
+| `⌥⌘ Space` / `⌥⇧⌘ Space`                  | Stack / unstack window |
+| `⌥⌘↩`                                     | Fullwidth window |
+| `⌥⌘F`                                     | Toggle managed/floating |
+| `⌥⌘C`                                     | Center window |
+| `⌃⌥⌘=`                                    | Equalize columns widths |
+| `⌃⌥⌘-`                                    | Equalize columns heights |
+| `⌥⌘U`                                     | Focus a floating/managed window (toggle) |
+| `⌃1–0`                                    | Switch to space 1–10 (instant, no swipe animation) |
+| `⌃←/→`                                    | Previous/next space (instant, no swipe animation) |
+| `⌃⇧1–0`                                   | Move window to space 1–10 |
+| `⌃⌥⇧⌘←/↑/→/↓`                             | Quarter corners: yabai-only, via `yabai_grid.sh` |
+| `⌃⌥⇧⌘-`                                   | Center horizontally: yabai-only, via `yabai_grid.sh` |
+| `⌃⌥⇧⌘\|`                                  | Center vertically: yabai-only, via `yabai_grid.sh` |
+| `⌥⌘M`                                     | Focus the native menu bar by sending macOS's built-in `⌃F2`, since sketchybar sits on top and covers it |
+| `⌃⇧J` / `⌃⇧K`                             | Input source: hiragana / katakana (via `macism`) |
+| `⌃⇧;`                                     | Input source: ABC (English) |
+{: .shortcuts}
 
 App launchers, print-dialog suppression, and the Total War blacklist are unchanged from the yabai setup below. The floating-window-focus bindings live in `paneru/paneru.toml`'s `[bindings]` table rather than skhd — `send-cmd` has no command for reaching a floating window.
 
@@ -74,7 +89,7 @@ No clock — it was removed so Corner Time can show the time instead. Battery re
 
 Since paneru has no per-action hooks of its own, sketchybar stays in sync via a custom `paneru_manage_change` event fired directly from the relevant skhd shortcuts (focus, swap, manage-toggle) — no polling, no background daemon.
 
-The input-source indicator shows `A` (ABC), `あ` (hiragana) or `カ` (katakana) in a rounded box, and clicking it toggles ABC ⇄ hiragana. The skhd input-source bindings (`Ctrl+Shift+J/K/;`) fire a custom `input_change` event for an instant update. The native `Ctrl+Shift+L` shortcut can't fire events, so the item also polls every 3s as a fallback. Mode switching uses [`macism`](https://github.com/laishulu/macism) (in the Brewfile). The Japanese IME's alphanumeric mode is removed on purpose, so English is always plain ABC and backslash never turns into ¥.
+The input-source indicator shows `A` (ABC), `あ` (hiragana) or `カ` (katakana) in a rounded box, and clicking it toggles ABC ⇄ hiragana. The skhd input-source bindings (`⌃⇧J/K/;`) fire a custom `input_change` event for an instant update. The native `⌃⇧L` shortcut can't fire events, so the item also polls every 3s as a fallback. Mode switching uses [`macism`](https://github.com/laishulu/macism) (in the Brewfile). The Japanese IME's alphanumeric mode is removed on purpose, so English is always plain ABC and backslash never turns into ¥.
 
 Space-focus click/keybind logic (highlight the focused space, set icon colors, switch via `paneru send-cmd desktop focus`) is consolidated in `plugins/focus_space.sh`, called from the sketchybar space items' click handler.
 
@@ -99,21 +114,22 @@ So `plugins/pointer_on.sh` compares the pointer position with the item's positio
 
 ## tmux
 
-Prefix is `Alt+Space` — picked specifically to not clash with vim.
+Prefix is `⌥ Space` — picked specifically to not clash with vim.
 
 ### Shortcuts (no prefix needed)
 
-| Shortcut      | Action                 |
-|:--------------|:-----------------------|
-| `Shift+Arrow` | Focus pane             |
-| `Alt+M`       | Mark pane              |
-| `Alt+S`       | Swap with marked       |
-| `Alt+.`       | Cycle panes            |
-| `Alt+Enter`   | Zoom pane              |
-| `Alt+1–9`     | Select window 1–9      |
-| `Alt+0`       | Select last window     |
-| `Ctrl+K`      | Clear screen + history |
-| `Ctrl+Alt+R`  | Reload config          |
+| Shortcut        | Action |
+|:----------------|:-------|
+| `⇧←/↑/↓/→`      | Focus pane |
+| `⌥M`            | Mark pane |
+| `⌥S`            | Swap with marked |
+| `⌥.`            | Cycle panes |
+| `⌥↩`            | Zoom pane |
+| `⌥1–9`          | Select window 1–9 |
+| `⌥0`            | Select last window |
+| `⌃K`            | Clear screen + history |
+| `⌃⌥R`           | Reload config |
+{: .shortcuts}
 
 Splits (`|` horizontal, `-` vertical) and new windows inherit the current pane's working directory.
 
@@ -125,10 +141,10 @@ Pane borders show the running command and path so you always know what's in each
 
 Small set of low-level remaps — anything skhd can't do or shouldn't own.
 
-- **Cmd ⇄ Option swap on external keyboards:** per-device, so PC-layout keyboard can match with Mac layout
+- **⌘ ⇄ ⌥ swap on external keyboards:** per-device, so PC-layout keyboard can match with Mac layout
 - **Caps Lock: hold 250ms to toggle:** to avoid accidental caps lock
 - **Sleep escape fix:** Karabiner has issue with it's not going to sleep when pressing escape on login screen
-- **Annoyance fixes (backup):** `Cmd+P` in Finder and `Cmd+I` in Safari are also swallowed here, so they stay blocked if skhd isn't running.
+- **Annoyance fixes (backup):** `⌘P` in Finder and `⌘I` in Safari are also swallowed here, so they stay blocked if skhd isn't running.
 
 ---
 
@@ -146,25 +162,27 @@ System settings live in `mise/config.toml` under `[bootstrap.macos]` and are app
 
 ### Global shortcuts
 
-| Shortcut                        | Action                                                          |
-|:--------------------------------|:----------------------------------------------------------------|
-| `Ctrl+F2`                       | Focus menu bar (macOS default — what skhd's `Cmd+Alt+M` sends)  |
-| `Ctrl+F3`                       | Focus Dock                                                      |
-| `Ctrl+1–0`                      | Switch to desktop 1–10 (native fallback; skhd catches it first) |
-| `Ctrl+Space` / `Ctrl+Alt+Space` | Disabled — freed from input-source switching                    |
-| `Ctrl+Shift+L`                  | Previous input source (ABC ⇄ last Japanese mode) — native, kept for secure-input fields where skhd can't see keys |
+| Shortcut                          | Action |
+|:----------------------------------|:-------|
+| `⌃F2`                             | Focus menu bar (macOS default — what skhd's `⌥⌘M` sends) |
+| `⌃F3`                             | Focus Dock |
+| `⌃1–0`                            | Switch to desktop 1–10 (native fallback; skhd catches it first) |
+| `⌃ Space` / `⌃⌥ Space`            | Disabled — freed from input-source switching |
+| `⌃⇧L`                             | Previous input source (ABC ⇄ last Japanese mode) — native, kept for secure-input fields where skhd can't see keys |
+{: .shortcuts}
 
 ### Photos.app
 
-| Shortcut      | Action                                                                   |
-|:--------------|:-------------------------------------------------------------------------|
-| `Cmd+T`       | Adjust Date and Time…                                                    |
-| `Cmd+Shift+C` | Copy Location (from the selected photo)                                  |
-| `Cmd+Shift+A` | Assign Location — pastes the location copied with `Cmd+Shift+C`          |
-| `Cmd+Shift+G` | Assign GPS Coordinates — from the clipboard, or typed in manually        |
-| `Cmd+Shift+E` | Copy Edits (from the selected photo)                                     |
+| Shortcut        | Action |
+|:----------------|:-------|
+| `⌘T`            | Adjust Date and Time… |
+| `⇧⌘C`           | Copy Location (from the selected photo) |
+| `⇧⌘A`           | Assign Location — pastes the location copied with `⇧⌘C` |
+| `⇧⌘G`           | Assign GPS Coordinates — from the clipboard, or typed in manually |
+| `⇧⌘E`           | Copy Edits (from the selected photo) |
+{: .shortcuts}
 
-`Cmd+Shift+A` and `Cmd+Shift+G` trigger my own Apple Shortcuts (*Assign Location to Photos*, *Assign GPS Coordinates to Photos*), synced via iCloud with **Use as Quick Action → Services Menu** enabled — they need to exist on the machine for these keys to do anything.
+`⇧⌘A` and `⇧⌘G` trigger my own Apple Shortcuts (*Assign Location to Photos*, *Assign GPS Coordinates to Photos*), synced via iCloud with **Use as Quick Action → Services Menu** enabled — they need to exist on the machine for these keys to do anything.
 
 ---
 
@@ -184,24 +202,25 @@ I used to run Aerospace but switched back — I didn't like losing native macOS 
 
 ### skhd keybindings
 
-| Shortcut               | Action                    |
-|:-----------------------|:--------------------------|
-| `Cmd+Alt+Arrow`        | Focus window              |
-| `Cmd+Alt+Shift+Arrow`  | Move (warp) window        |
-| `Cmd+Ctrl+Shift+Arrow` | Swap window               |
-| `Cmd+Alt+Ctrl+Arrow`   | Resize window             |
-| `Cmd+Alt+Space`        | Toggle split direction    |
-| `Cmd+Alt+Shift+Space`  | Rotate layout 90°         |
-| `Cmd+Alt+Return`       | Toggle fullscreen zoom    |
-| `Cmd+Alt+F`            | Toggle float (centered)   |
-| `Cmd+Alt+Ctrl+=`       | Balance space             |
-| `Cmd+Alt+T`            | Toggle BSP/float layout   |
-| `Ctrl+1–0`             | Switch to space 1–10      |
-| `Ctrl+Shift+1–0`       | Move window to space 1–10 |
+| Shortcut                 | Action |
+|:-------------------------|:-------|
+| `⌥⌘←/↑/↓/→`              | Focus window |
+| `⌥⇧⌘←/↑/↓/→`             | Move (warp) window |
+| `⌃⇧⌘←/↑/↓/→`             | Swap window |
+| `⌃⌥⌘←/↑/↓/→`             | Resize window |
+| `⌥⌘ Space`               | Toggle split direction |
+| `⌥⇧⌘ Space`              | Rotate layout 90° |
+| `⌥⌘↩`                    | Toggle fullscreen zoom |
+| `⌥⌘F`                    | Toggle float (centered) |
+| `⌃⌥⌘=`                   | Balance space |
+| `⌥⌘T`                    | Toggle BSP/float layout |
+| `⌃1–0`                   | Switch to space 1–10 |
+| `⌃⇧1–0`                  | Move window to space 1–10 |
+{: .shortcuts}
 
-**App launchers:** `Ctrl+Shift+F` Finder · `Ctrl+Shift+S` Safari · `Ctrl+Shift+T` Kitty · `Ctrl+Shift+C` Chrome · `Ctrl+Shift+N` NC Fork
+**App launchers:** `⌃⇧F` Finder · `⌃⇧S` Safari · `⌃⇧T` Kitty · `⌃⇧C` Chrome · `⌃⇧N` NC Fork
 
-A few annoyance fixes too — `Cmd+P` and `Cmd+I` are suppressed in Finder and Safari respectively so I don't accidentally open a print dialog or Mail. Total War is blacklisted so skhd stays out of the way while gaming.
+A few annoyance fixes too — `⌘P` and `⌘I` are suppressed in Finder and Safari respectively so I don't accidentally open a print dialog or Mail. Total War is blacklisted so skhd stays out of the way while gaming.
 
 ### yabai rules (disabled)
 
