@@ -15,8 +15,9 @@ docs
 
 {{- else if eq .chezmoi.os "linux" }}
 .aerospace.toml
-.config/borders
 .config/karabiner
+.config/paneru
+.config/riftborders
 .config/sketchybar
 .config/skhd
 .config/yabai
@@ -27,8 +28,9 @@ Library
 
 {{- else if eq .chezmoi.os "windows" }}
 .aerospace.toml
-.config/borders
 .config/karabiner
+.config/paneru
+.config/riftborders
 .config/sketchybar
 .config/skhd
 .config/yabai
