@@ -65,15 +65,57 @@ sketchybar --add item running_apps_updater left \
   --subscribe running_apps_updater system_woke display_change
 
 # date/time
+# week start from Language & Region: 1 = sunday, 2 = monday. slow (~0.2s), so read once per load
+FIRST_WEEKDAY=$(osascript -l JavaScript -e 'ObjC.import("Foundation"); $.NSCalendar.currentCalendar.firstWeekday')
+FIRST_WEEKDAY=${FIRST_WEEKDAY:-1}
+CAL_CELL=28
 sketchybar --add item clock right \
-  --set clock icon.drawing=off update_freq=20 script="$PLUGIN_DIR/clock.sh" padding_right="$SPACER_PADDING"
+  --set clock icon.drawing=off update_freq=20 "${hover[@]}" padding_right="$SPACER_PADDING" \
+              script="[ \"\$SENDER\" = mouse.entered ] && $PLUGIN_DIR/hover.sh || FIRST_WEEKDAY=$FIRST_WEEKDAY $PLUGIN_DIR/clock.sh" \
+              label.padding_right=8 label.padding_left=8 \
+              popup.horizontal=on popup.align=right popup.height=$((CAL_CELL * 8 + 22)) \
+              popup.background.color=$BAR_COLOR popup.background.corner_radius=8 \
+  --subscribe clock mouse.entered mouse.exited mouse.clicked front_app_switched
+# no mouse.exited.global: with it sketchybar skips mouse.exited when moving into the popup, and then
+# the next mouse.entered too
+
+# calendar popup: ‹ and › on the sides, between them 8 rows (title, weekday names, 6 weeks).
+# popups only lay out in one line, so each row starts with a negative padding back to the first
+# column and is moved to its height with y_offset.
+# the items cover the popup edge to edge, so leaving it is only reported to them, not to the clock
+cal_leave="script=$PLUGIN_DIR/clock.sh"
+cal_button=(
+    width=40 label.width=40 label.align=center label.y_offset=1 label.font="$FONT:$FONT_WEIGHT:18"
+)
+cal=(--add item cal.prev popup.clock
+     --set cal.prev label="􀆉" "${cal_button[@]}" "$cal_leave" --subscribe cal.prev mouse.exited
+     --add item cal.title popup.clock
+     --set cal.title width=$((CAL_CELL * 7)) label.width=$((CAL_CELL * 7)) label.align=center y_offset=$((CAL_CELL * 7 / 2))
+           "$cal_leave" --subscribe cal.title mouse.exited)
+weekdays=(Su Mo Tu We Th Fr Sa)
+for i in {0..48}; do
+  if [[ $i -lt 7 ]]; then
+    item=cal.weekday.$i label=${weekdays[(i + FIRST_WEEKDAY - 1) % 7]}
+  else
+    item=cal.day.$((i - 7)) label=""
+  fi
+  left=0
+  [[ $((i % 7)) -eq 0 ]] && left=$((-CAL_CELL * 7))
+  cal+=(--add item "$item" popup.clock
+        --set "$item" label="$label" width=$CAL_CELL label.width=$CAL_CELL label.align=center
+              padding_left=$left y_offset=$((CAL_CELL * 5 / 2 - CAL_CELL * (i / 7)))
+              "$cal_leave" --subscribe "$item" mouse.exited)
+done
+# extra padding because the › glyph sits right of center
+sketchybar "${cal[@]}" --add item cal.next popup.clock \
+  --set cal.next label="􀆊" "${cal_button[@]}" label.padding_right=4 "$cal_leave" --subscribe cal.next mouse.exited
 
 # sketchybar --add item clock_padding right \
 #   --set clock_padding background.padding_right=140
 
 # battery
 sketchybar --add item battery right \
-  --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" padding_right=20 \
+  --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" padding_right=10 \
   --subscribe battery system_woke power_source_change
 
 # volume
