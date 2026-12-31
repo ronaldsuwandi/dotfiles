@@ -14,10 +14,29 @@ search: false
   display: none;
 }
 
-// The theme floats the page to the right on wide screens
-.page {
-  float: none;
-  margin-inline: auto;
+// Below the theme's two-column breakpoint, show only the page
+@media (max-width: $large - 1px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+.sidebar .toc {
+  // Drop the theme's box and the line under every link
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  a { border-bottom: 0; }
+
+  // The theme shrinks every nested list level
+  li { font-size: 1em; }
+
+  // One divider, between the sections and the other links
+  + .toc {
+    padding-top: 1em;
+    border-top: 1px solid $light-gray;
+  }
 }
 
 .shortcuts {
