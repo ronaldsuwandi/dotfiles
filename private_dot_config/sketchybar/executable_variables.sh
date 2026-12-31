@@ -3,7 +3,7 @@
 # Color Palette
 BLACK=0xff1e1e2e
 WHITE=0xffffffff
-BAR_COLOR=0xFFAAD7FF
+BAR_COLOR=0xCDAAD7FF
 RED=0xffff3b30 # low-battery tint, mimics macOS
 
 OVERLAY_LIGHT=0x40000000   # space bg / float pill border
