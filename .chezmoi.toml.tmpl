@@ -2,12 +2,14 @@
 {{- $signingKey := promptStringOnce . "signingKey" "Public signing key path" -}}
 {{- $personalEmail := promptStringOnce . "personalEmail" "Personal email for github.com-personal repos (blank if this machine is personal)" -}}
 {{- $personalSigningKey := promptStringOnce . "personalSigningKey" "Personal public signing key path (blank if this machine is personal)" -}}
+{{- $espansoEmails := promptStringOnce . "espansoEmails" "Emails for espanso /email1, /email2, ... (comma-separated, blank for none)" -}}
 
 [data]
     email = {{ $email | quote }}
     signingKey = {{ $signingKey | quote }}
     personalEmail = {{ $personalEmail | quote }}
     personalSigningKey = {{ $personalSigningKey | quote }}
+    espansoEmails = {{ $espansoEmails | quote }}
 
 [edit]
 {{- if eq .chezmoi.os "windows" }}

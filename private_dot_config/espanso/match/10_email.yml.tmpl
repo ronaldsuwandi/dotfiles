@@ -1,0 +1,8 @@
+{{- /* index: tolerates machines whose chezmoi.toml predates espansoEmails */}}
+{{- with index . "espansoEmails" -}}
+matches:
+{{- range $i, $e := splitList "," . }}
+  - trigger: "/email{{ add1 $i }}"
+    replace: {{ trim $e | quote }}
+{{- end }}
+{{ end -}}

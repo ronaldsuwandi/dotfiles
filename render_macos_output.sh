@@ -30,6 +30,7 @@ cat > "$DUMMY_CONFIG" << 'EOF'
 [data]
     email = "user@example.com"
     signingKey = "example-signing-key"
+    espansoEmails = "me@example.com, personal@example.com, work1@example.com, work2@example.com"
 EOF
 
 echo ">>> Rendering dotfiles from main@${SOURCE_SHA}..."
