@@ -3,6 +3,7 @@
 .zshrc_local
 .config/sketchybar/plugins/pointer
 Library/Application Support/Sublime Text/Packages/User/*.cache
+LICENSE
 README.md
 render_macos_output.sh
 docs

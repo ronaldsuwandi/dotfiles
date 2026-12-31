@@ -43,3 +43,7 @@ git config core.hooksPath .githooks
 This enables:
 - **pre-push**: renders dotfiles to the `rendered` branch (see above).
 - **pre-commit**: reminds you (non-blocking) to update `.chezmoiremove` whenever a commit deletes a file, so removals don't get missed on the next `chezmoi apply` elsewhere.
+
+## License
+
+[MIT](LICENSE), except third-party files, which remain under their own licenses (e.g. the [kitty theme](private_dot_config/kitty/current-theme.conf), GPLv3).
