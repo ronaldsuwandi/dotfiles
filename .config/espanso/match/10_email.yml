@@ -1,6 +1,6 @@
 matches:
   - trigger: "/email1"
-    replace: "ronald@ronaldsuwandi.com"
+    replace: "me@example.com"
   - trigger: "/email2"
     replace: "personal@example.com"
   - trigger: "/email3"

@@ -29,7 +29,7 @@ fi
 # every event runs its own process, so on fast moves an enter can finish after its exit and stick.
 # clear the other items in the same update, then check the pointer is still here
 clear=(--set '/^app[.].*/' label.background.color=0x00000000 --set '/^space[.].*/' icon.background.color=0x00000000)
-for item in windows input volume; do
+for item in windows input volume clock; do
   clear+=(--set "$item" background.color=0x00000000)
 done
 sketchybar "${clear[@]}" --set "$NAME" "$prop=$color"
